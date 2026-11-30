@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-size: 20px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Subtle background pattern ───────────────────────── */
+.bg-pattern {
+  background-color: #FAF8F4;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(99,102,241,0.04) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(59,130,246,0.04) 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, rgba(236,72,153,0.03) 0%, transparent 50%);
+}
+
+/* ── Glassmorphism ───────────────────────────────────── */
+.glass {
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+}
+.glass-card {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.5);
+}
+
+/* ── Mic button rings ────────────────────────────────── */
+@keyframes mic-ring-1 {
+  0%   { transform: scale(1);    opacity: 0.5; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+@keyframes mic-ring-2 {
+  0%   { transform: scale(1);    opacity: 0.35; }
+  100% { transform: scale(2.0);  opacity: 0; }
+}
+.mic-ring-1 {
+  animation: mic-ring-1 1.8s ease-out infinite;
+}
+.mic-ring-2 {
+  animation: mic-ring-2 2.4s ease-out infinite 0.5s;
+}
+
+/* ── Verdict card enter ──────────────────────────────── */
+@keyframes verdict-enter {
+  0%   { opacity: 0; transform: translateY(32px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-verdict {
+  animation: verdict-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Slide up (modals) ───────────────────────────────── */
+@keyframes slide-up {
+  0%   { opacity: 0; transform: translateY(60px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up {
+  animation: slide-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Bounce in (toast) ───────────────────────────────── */
+@keyframes bounce-in {
+  0%   { opacity: 0; transform: translate(-50%, -24px) scale(0.9); }
+  50%  { transform: translate(-50%, 4px) scale(1.02); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+.animate-bounce-in {
+  animation: bounce-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── Fade in generic ─────────────────────────────────── */
+@keyframes fade-in {
+  0%   { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out both;
+}
+
+/* ── Waveform bars ───────────────────────────────────── */
+@keyframes waveform {
+  0%   { transform: scaleY(0.25); }
+  50%  { transform: scaleY(1); }
+  100% { transform: scaleY(0.25); }
+}
+.animate-waveform {
+  animation: waveform 0.75s ease-in-out infinite;
+}
+
+/* ── Slow breathing pulse ────────────────────────────── */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.88; transform: scale(1.05); }
+}
+.animate-pulse-slow {
+  animation: pulse-slow 2.2s cubic-bezier(0.4,0,0.6,1) infinite;
+}
+
+/* ── Shimmer sweep ───────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.shimmer-bg {
+  background: linear-gradient(90deg, transparent 25%, rgba(255,255,255,0.35) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite;
+}
+
+/* ── Floating particles (welcome) ────────────────────── */
+@keyframes float-particle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25%      { transform: translateY(-18px) rotate(5deg); }
+  75%      { transform: translateY(10px) rotate(-3deg); }
+}
+.animate-float {
+  animation: float-particle 6s ease-in-out infinite;
+}
+
+/* ── Glow effects ────────────────────────────────────── */
+.safe-glow {
+  box-shadow: 0 0 32px rgba(22, 163, 74, 0.2), 0 4px 24px rgba(22, 163, 74, 0.1);
+}
+.suspicious-glow {
+  box-shadow: 0 0 32px rgba(217, 119, 6, 0.2), 0 4px 24px rgba(217, 119, 6, 0.1);
+}
+.danger-glow {
+  box-shadow: 0 0 32px rgba(220, 38, 38, 0.25), 0 4px 24px rgba(220, 38, 38, 0.12);
+}
+
+/* ── Smooth scrollbar ────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 100px; }
+
+/* ── Focus ring ──────────────────────────────────────── */
+button:focus-visible {
+  outline: 3px solid rgba(59,130,246,0.5);
+  outline-offset: 2px;
+}
